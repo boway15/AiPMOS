@@ -1,0 +1,17 @@
+# local work and confidential inputs
+.obsidian/
+.trash/
+.private/
+private/
+raw/
+exports/
+.env*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.db
+*.log
+node_modules/
+.DS_Store
+Thumbs.db

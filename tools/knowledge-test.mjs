@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {buildIndex,documents,generate} from '../src/knowledge.mjs';
+const docs=[...documents()];
+const files=new Set(docs.map(d=>d.file));
+for(let i=1;i<=75;i++)assert(files.has(`lessons/${String(i).padStart(2,'0')}.md`));
+const search=buildIndex(docs);
+const tests=[['幂等键','lessons/35.md'],['Cohen Kappa','lessons/50.md'],['RoPE','lessons/03.md'],['HNSW','lessons/20.md'],['超额单价','lessons/69.md']];
+for(const [query,file] of tests){
+  const hits=search(query);
+  console.log(query,hits.map(h=>h.file));
+  assert(hits.some(h=>h.file===file),file);
+  assert.equal(hits.length,new Set(hits.map(h=>h.file)).size);
+}
+assert.deepEqual(search('qznomatch989823'),[]);
+assert(search('RoPE', 3, 'hybrid').some(h => h.file === 'lessons/03.md'));
+const hits=search('RoPE');
+const env={AIPMOS_ENDPOINT:'https://example.invalid/chat/completions',AIPMOS_MODEL:'mock'};
+let calls=0;
+const fake=async()=>{ calls++;return {ok:true,json:async()=>({choices:[{message:{content:'示范 [1]'},finish_reason:'stop'}]})}; };
+assert.equal((await generate('q',[],env,fake)).status,'no_evidence');
+assert.equal((await generate('q',hits,{},fake)).status,'not_configured');
+assert.equal(calls,0);
+assert.equal((await generate('q',hits,env,fake)).status,'generated');
+assert.equal(calls,1);
+assert.equal((await generate('q',hits,env,async()=>({ok:false}))).status,'upstream_error');
+const response=(content,finish_reason)=>async()=>({ok:true,json:async()=>({choices:[{message:{content},finish_reason}]})});
+assert.equal((await generate('q',hits,env,response('示范 [9]','stop'))).status,'invalid_reference');
+assert.equal((await generate('q',hits,env,response('示范 [1]','length'))).status,'incomplete');
+assert.equal((await generate('q',hits,env,response('无引用','stop'))).status,'invalid_reference');
+console.log(`OK: ${docs.length} source files, 75 lessons, ${tests.length} retrieval probes + empty result, 7 mock adapter checks`);

@@ -1,0 +1,16 @@
+[
+  ["C01", "shipment", {"authorized":false,"dispute":true}, "VERIFY"],
+  ["C02", "shipment", {"authorized":true,"overdue":false,"dispute":false,"scanAgeHours":71}, "DRAFT"],
+  ["C03", "shipment", {"authorized":true,"overdue":false,"dispute":false,"scanAgeHours":72}, "REVIEW"],
+  ["C04", "shipment", {"authorized":true,"overdue":false,"dispute":false}, "CHECK_DATA"],
+  ["C05", "shipment", {"authorized":true,"overdue":true,"dispute":false,"scanAgeHours":3}, "REVIEW"],
+  ["C06", "shipment", {"authorized":true,"dispute":true,"overdue":false,"scanAgeHours":2}, "REVIEW"],
+  ["C07", "shipment", {"scanAgeHours":1}, "VERIFY"],
+  ["S01", "stock", {"free":40,"daily":10,"inbound":40,"arrivalDay":3}, "COVERED"],
+  ["S02", "stock", {"free":40,"daily":10,"inbound":40,"arrivalDay":5}, "EARLY_GAP"],
+  ["S03", "stock", {"free":40,"daily":10,"inbound":40,"arrivalDay":8}, "EARLY_GAP"],
+  ["S04", "stock", {"free":40,"daily":10,"inbound":20,"arrivalDay":3}, "GAP"],
+  ["S05", "stock", {"free":70,"daily":10,"inbound":10,"arrivalDay":7}, "COVERED"],
+  ["S06", "stock", {"free":-1,"daily":10,"inbound":40,"arrivalDay":3}, "CHECK_DATA"],
+  ["S07", "stock", {"free":40,"daily":10,"inbound":30,"arrivalDay":4}, "COVERED"]
+]

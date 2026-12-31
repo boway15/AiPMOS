@@ -1,0 +1,44 @@
+services:
+  search:
+    image: node:24-alpine
+    working_dir: /app
+    user: node
+    network_mode: none
+    read_only: true
+    entrypoint: ["node", "tools/knowledge.mjs"]
+    command: ["幂等键"]
+    volumes:
+      - ./src:/app/src:ro
+      - ./tools:/app/tools:ro
+      - ./lessons:/app/lessons:ro
+      - ./notes:/app/notes:ro
+      - ./docs:/app/docs:ro
+      - ./templates:/app/templates:ro
+      - ./playbooks:/app/playbooks:ro
+      - ./cases:/app/cases:ro
+      - ./prompts:/app/prompts:ro
+      - ./eval:/app/eval:ro
+  web:
+    image: node:24-alpine
+    working_dir: /app
+    user: node
+    environment:
+      AIPMOS_HOST: "0.0.0.0"
+      AIPMOS_PORT: "4173"
+    ports:
+      - "127.0.0.1:4173:4173"
+    command: ["node", "tools/web.mjs"]
+    volumes:
+      - ./src:/app/src:ro
+      - ./tools:/app/tools:ro
+      - ./web:/app/web:ro
+      - ./lessons:/app/lessons:ro
+      - ./notes:/app/notes:ro
+      - ./docs:/app/docs
+      - ./templates:/app/templates:ro
+      - ./playbooks:/app/playbooks:ro
+      - ./cases:/app/cases:ro
+      - ./prompts:/app/prompts:ro
+      - ./eval:/app/eval:ro
+      - ./README.md:/app/README.md:ro
+      - ./CONTRIBUTING.md:/app/CONTRIBUTING.md:ro

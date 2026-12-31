@@ -1,0 +1,15 @@
+[
+  {
+    "id": "ticket-review",
+    "kind": "skill",
+    "name": "工单错误复盘与回归样本",
+    "version": "1.0.0",
+    "status": "ready",
+    "file": "playbooks/review.md",
+    "trigger": "出现可复现的客服或路由错误",
+    "inputs": ["脱敏工单", "当时可见事实", "规则版本", "实际输出"],
+    "outputs": ["首处偏差", "回归样本", "实验记录"],
+    "guards": ["缺少权限或来源时停止", "不复制原始客户数据"],
+    "notes": "把一次错误变成可回归的最小反例，而不是只改一句 Prompt。"
+  }
+]

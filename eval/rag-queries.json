@@ -1,0 +1,152 @@
+[
+  {
+    "id": "Q01",
+    "query": "幂等键",
+    "expectedFile": "lessons/35.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q02",
+    "query": "Cohen Kappa",
+    "expectedFile": "lessons/50.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q03",
+    "query": "RoPE",
+    "expectedFile": "lessons/03.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q04",
+    "query": "HNSW",
+    "expectedFile": "lessons/20.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q05",
+    "query": "超额单价",
+    "expectedFile": "lessons/69.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q06",
+    "query": "人工审批状态机 批准 拒绝",
+    "expectedFile": "lessons/34.md",
+    "type": "semantic"
+  },
+  {
+    "id": "Q07",
+    "query": "外包工时 静态回收期 ROI",
+    "expectedFile": "lessons/70.md",
+    "type": "semantic"
+  },
+  {
+    "id": "Q08",
+    "query": "混合检索 RRF 关键词 向量",
+    "expectedFile": "lessons/21.md",
+    "type": "semantic"
+  },
+  {
+    "id": "Q09",
+    "query": "绿野仙踪 离线回放 MVP",
+    "expectedFile": "lessons/42.md",
+    "type": "semantic"
+  },
+  {
+    "id": "Q10",
+    "query": "qznomatch989823",
+    "expectedFile": null,
+    "type": "no_answer"
+  },
+  {
+    "id": "Q11",
+    "query": "KV Cache",
+    "expectedFile": "lessons/03.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q12",
+    "query": "TTFT",
+    "expectedFile": "lessons/55.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q13",
+    "query": "GraphRAG",
+    "expectedFile": "lessons/23.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q14",
+    "query": "MCP",
+    "expectedFile": "lessons/30.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q15",
+    "query": "HITL",
+    "expectedFile": "lessons/34.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q16",
+    "query": "首字延迟",
+    "expectedFile": "lessons/55.md",
+    "type": "synonym"
+  },
+  {
+    "id": "Q17",
+    "query": "近邻图",
+    "expectedFile": "lessons/20.md",
+    "type": "synonym"
+  },
+  {
+    "id": "Q18",
+    "query": "查询改写",
+    "expectedFile": "lessons/22.md",
+    "type": "synonym"
+  },
+  {
+    "id": "Q19",
+    "query": "拒答准确率",
+    "expectedFile": "lessons/49.md",
+    "type": "synonym"
+  },
+  {
+    "id": "Q20",
+    "query": "贡献毛利",
+    "expectedFile": "lessons/68.md",
+    "type": "exact"
+  },
+  {
+    "id": "Q21",
+    "query": "主模型不可用时如何降级",
+    "expectedFile": "lessons/59.md",
+    "type": "semantic"
+  },
+  {
+    "id": "Q22",
+    "query": "缓存历史键值",
+    "expectedFile": "lessons/03.md",
+    "type": "synonym"
+  },
+  {
+    "id": "Q23",
+    "query": "xyzzyplugh999",
+    "expectedFile": null,
+    "type": "no_answer"
+  },
+  {
+    "id": "Q24",
+    "query": "zzzxxyyqqqnomatch",
+    "expectedFile": null,
+    "type": "no_answer"
+  },
+  {
+    "id": "Q25",
+    "query": "nohit_token_aaa111",
+    "expectedFile": null,
+    "type": "no_answer"
+  }
+]

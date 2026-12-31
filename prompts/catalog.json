@@ -1,0 +1,44 @@
+[
+  {
+    "id": "decision-v1",
+    "kind": "prompt",
+    "name": "会议决议提取 · 基线版",
+    "version": "1.0.0",
+    "status": "baseline",
+    "file": "prompts/decision-v1.md",
+    "task": "information_extraction",
+    "inputs": ["transcript"],
+    "outputs": ["status", "owner"],
+    "schema": "prompts/decision.schema.json",
+    "eval": "eval/prompt-lab.md",
+    "notes": "只定义输出字段，不约束条件、撤回和负责人边界。"
+  },
+  {
+    "id": "decision-v2",
+    "kind": "prompt",
+    "name": "会议决议提取 · 规则版",
+    "version": "2.0.0",
+    "status": "candidate",
+    "file": "prompts/decision-v2.md",
+    "task": "information_extraction",
+    "inputs": ["transcript"],
+    "outputs": ["status", "owner"],
+    "schema": "prompts/decision.schema.json",
+    "eval": "eval/prompt-lab.md",
+    "supersedes": "decision-v1",
+    "notes": "补充资料与指令分离、时间更正、负责人边界与严格 JSON 契约。"
+  },
+  {
+    "id": "support-draft-v0.1",
+    "kind": "prompt",
+    "name": "客服查件草稿",
+    "version": "0.1.0",
+    "status": "unverified",
+    "file": "prompts/support.md",
+    "task": "drafting",
+    "inputs": ["buyer_text", "events"],
+    "outputs": ["action", "reply", "evidence_ids", "reason"],
+    "eval": "cases/support.md",
+    "notes": "仅在路由返回 DRAFT 且已取得授权事实后使用；未经实测不得宣称效果。"
+  }
+]

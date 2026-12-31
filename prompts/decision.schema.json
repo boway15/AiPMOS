@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "owner"],
+  "properties": {
+    "status": {"type":"string", "enum":["confirmed", "pending", "unknown"]},
+    "owner": {"type":["string", "null"], "pattern":"\\S"}
+  }
+}

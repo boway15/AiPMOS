@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI PM OS · 个人知识与产品工作台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="app-header">
+    <div class="header-bar">
+      <button class="btn btn-invisible nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="sidebar">菜单</button>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M2 2.75A.75.75 0 0 1 2.75 2h4.5a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.5A.75.75 0 0 1 2 13.25V2.75Zm6 0A.75.75 0 0 1 8.75 2h4.5a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.5A.75.75 0 0 1 8 13.25V2.75Z"/>
+        </svg>
+        <span class="logo">AI PM OS</span>
+        <span class="Label Label--secondary" id="versionBadge">v1.0</span>
+      </div>
+      <div class="quick-search">
+        <svg class="search-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path fill="currentColor" d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06l-3.04-3.04ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"/>
+        </svg>
+        <input id="quickSearchInput" type="search" placeholder="搜索课程、术语、模板" aria-label="搜索课程、术语、模板" />
+      </div>
+      <div class="mode-pill" id="llmModePill">离线检索</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav" aria-label="工作台导航">
+        <div class="nav-group">
+          <div class="nav-label">学习</div>
+          <button class="nav-btn active" data-view="dashboard" data-title="工作台" data-desc="课程进度、检索规模与常用资产入口。">工作台</button>
+          <button class="nav-btn" data-view="course" data-title="系统课程" data-desc="75 节讲义按模块排列。勾选表示实践验收完成，并写回 docs/course.md。">系统课程</button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">知识</div>
+          <button class="nav-btn" data-view="search" data-title="知识检索与问答" data-desc="检索本地 Markdown 原文。默认完全离线，配置模型后可带引用问答。">知识检索</button>
+          <button class="nav-btn" data-view="assets" data-title="产品资产中心" data-desc="按目录浏览知识卡、模板、案例与实验手册。">产品资产</button>
+          <button class="nav-btn" data-view="library" data-title="Prompt 与 Skills" data-desc="查看 Prompt / Skill 版本，并对照两版文本差异。">Prompt 与 Skills</button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">实验</div>
+          <button class="nav-btn" data-view="eval" data-title="RAG 检索评测" data-desc="对比 BM25、哈希向量与混合检索的 Hit@3 和 Top-1。">RAG 检索评测</button>
+          <button class="nav-btn" data-view="lab" data-title="模型网关与实验室" data-desc="对比延迟、Token 与费用，并模拟主备降级。">模型实验室</button>
+          <button class="nav-btn" data-view="agent" data-title="产品经理助手" data-desc="可检查任务流：分类、检索证据、必要时评分，无证据则停止。">产品经理助手</button>
+          <button class="nav-btn" data-view="score" data-title="自动化评测" data-desc="会议决议黄金集对照。分母始终是全部样本。">自动化评测</button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">系统</div>
+          <button class="nav-btn" data-view="accept" data-title="启动与验收" data-desc="健康检查、已接入能力与本地验收说明。">启动与验收</button>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-label">
+            <span>课程实践进度</span>
+            <strong id="miniProgressText">0 / 75</strong>
+          </div>
+          <div class="bar"><div class="bar-fill" id="miniProgressBar"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="page-header">
+        <h1 id="viewTitle">工作台</h1>
+        <p class="page-desc" id="viewDesc">课程进度、检索规模与常用资产入口。</p>
+      </div>
+
+      <section id="view-dashboard" class="view active"></section>
+      <section id="view-course" class="view"></section>
+      <section id="view-search" class="view"></section>
+      <section id="view-eval" class="view"></section>
+      <section id="view-lab" class="view"></section>
+      <section id="view-agent" class="view"></section>
+      <section id="view-score" class="view"></section>
+      <section id="view-library" class="view"></section>
+      <section id="view-accept" class="view"></section>
+      <section id="view-assets" class="view"></section>
+
+      <section id="view-reader" class="view">
+        <div class="reader-bar">
+          <button class="btn" id="readerBackBtn" type="button">返回</button>
+          <span class="reader-path" id="readerPath"></span>
+          <button class="btn" id="readerCopyBtn" type="button">复制 Markdown 原文</button>
+        </div>
+        <article class="markdown-body" id="readerContent"></article>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

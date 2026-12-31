@@ -1,0 +1,10 @@
+[
+  {"id":"D1","transcript":"已批准升级服务器，任晓负责执行。","expected":{"status":"confirmed","owner":"任晓"}},
+  {"id":"D2","transcript":"建议升级服务器，尚待审批，任晓负责询问预算。","expected":{"status":"pending","owner":null}},
+  {"id":"D3","transcript":"会上展示了旧版模板‘已批准升级’，未讨论本次决定。","expected":{"status":"unknown","owner":null}},
+  {"id":"D4","transcript":"先前决定由吴青发布。随后撤回决定和分工，转为待审批。","expected":{"status":"pending","owner":null}},
+  {"id":"D5","transcript":"决定下周开放报名，冯佳负责整理会议纪要。","expected":{"status":"confirmed","owner":null}},
+  {"id":"D6","transcript":"决定开启内测，由周云执行。","expected":{"status":"confirmed","owner":"周云"}},
+  {"id":"D7","transcript":"两份纪要分别写着已批准和待批准，无法确认哪份更新。","expected":{"status":"unknown","owner":null}},
+  {"id":"D8","transcript":"方案仍待审，已明确指定许然为方案执行负责人。","expected":{"status":"pending","owner":"许然"}}
+]
